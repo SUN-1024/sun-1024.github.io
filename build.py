@@ -20,8 +20,9 @@ def authors_html(authors):
 
 def links(p):
     parts=[]
-    if p['doi']:
-        parts.append(f'<a href="https://doi.org/{e(p["doi"], quote=True)}">Paper</a>')
+    paper_url=p.get('paper_url') or (f'https://doi.org/{p["doi"]}' if p['doi'] else '')
+    if paper_url:
+        parts.append(f'<a href="{e(paper_url,quote=True)}">Paper</a>')
     if p['doi'].lower() == '10.1016/j.media.2026.104302':
         parts.append('<a href="https://doi.org/10.1016/j.media.2026.104383">Correction</a>')
     return ' '.join('['+part+']' for part in parts)
@@ -87,6 +88,7 @@ conference_awards=sorted((p for p in publications if p.get('conference_award')),
 groups.insert(1, '<h2 id="award-conference-papers">🏆 Award-Winning Conference Papers</h2>'+''.join(conference_card(p) for p in conference_awards))
 featured_figures={f'assets/papers/{name}.png' for names in order.values() for name in names}
 other=[p for p in publications if p.get('figure') not in featured_figures and not p.get('conference_award')]
+clamp=next(p for p in publications if p['doi'].lower()=='10.1016/j.media.2026.104416')
 
 content='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guanqun Sun, Hangzhou Medical College: medical image analysis, vision-language learning and privacy-aware AI."><meta property="og:title" content="Guanqun Sun (孙冠群) - Homepage"><meta property="og:description" content="Research in medical image analysis, report generation and privacy-aware AI."><meta property="og:type" content="website"><link rel="canonical" href="https://sun-1024.github.io/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/acadhomepage.css"><link rel="stylesheet" href="assets/style.css"><title>Guanqun Sun (孙冠群) - Homepage</title></head>
@@ -96,7 +98,7 @@ content='''<!doctype html>
 <article class="page"><div class="page__inner-wrap"><section class="page__content"><div id="about-me" class="anchor"></div>
 <p>I am a lecturer at the School of Information Engineering, Hangzhou Medical College. I received my Ph.D. in Information Science from the Japan Advanced Institute of Science and Technology (JAIST).</p>
 <p>My research interests include medical image analysis, vision–language learning and radiology report generation, and privacy-aware machine learning. I work on models that connect medical images with clinical language, capture changes across images, and support collaborative learning. <strong>Feel free to contact me if you are interested in these topics.</strong></p>
-<h1 id="news">🔥 News</h1><ul><li><strong>2026.12:</strong> The final version of our paper on context-predictive representation learning for surgical report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104416">Paper</a>]</li><li><strong>2026.09:</strong> Our paper on lesion-aware radiology report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104302">Paper</a>]</li><li><strong>2026.07:</strong> Our paper on change radiology report generation was published online in <em>IEEE Transactions on Medical Imaging</em>. [<a href="https://doi.org/10.1109/tmi.2026.3712240">Paper</a>]</li></ul>
+<h1 id="news">🔥 News</h1><ul><li><strong>2026.12:</strong> The final version of our paper on context-predictive representation learning for surgical report generation was published online in <em>Medical Image Analysis</em>. ''' + links(clamp) + '''</li><li><strong>2026.09:</strong> Our paper on lesion-aware radiology report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104302">Paper</a>]</li><li><strong>2026.07:</strong> Our paper on change radiology report generation was published online in <em>IEEE Transactions on Medical Imaging</em>. [<a href="https://doi.org/10.1109/tmi.2026.3712240">Paper</a>]</li></ul>
 <h1 id="publications">📝 Publications</h1><p>Selected publications are grouped by research direction. Click a figure to view it at a larger size. More work is listed below and on <a href="https://scholar.google.com/citations?user=XSfz6tUAAAAJ">Google Scholar</a>.</p><p class="author-key">† Equal contribution; * corresponding author.</p>
 ''' + '\n'.join(groups) + '''
 <h2 id="other-publications">📄 Other Publications</h2><ol class="other-publications">''' + ''.join(map(compact,other)) + '''</ol>
