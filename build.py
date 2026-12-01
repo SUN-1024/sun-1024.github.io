@@ -28,6 +28,9 @@ def links(p):
 
 def venue(p):
     if p['status']=='accepted': return f'<em>{e(p["venue"])}</em> · Accepted, 2026'
+    if p.get('volume') and p.get('article_number') and p.get('publication_year'):
+        final_online=f' (final online {e(p["final_online_date"][:4])})' if p.get('final_online_date') else ''
+        return f'<em>{e(p["venue"])}</em>, {e(p["volume"])}, {e(p["article_number"])}, {e(p["publication_year"])}{final_online}'
     if p['doi'].lower()=='10.1016/j.media.2026.104302':
         return f'<em>{e(p["venue"])}</em>, 115, 104302, 2027 (online 2026)'
     return f'<em>{e(p["venue"])}</em>, {e(p["date"][:4])}'
@@ -51,7 +54,7 @@ def card(p):
     title_html=f'<a href="https://doi.org/{e(p["doi"],quote=True)}">{title}</a>' if p['doi'] else f'<strong>{title}</strong>'
     points=''.join('<li>'+e(x)+'</li>' for x in p['summary'])
     cc=' · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' if p.get('cc_by') else ''
-    credit='Figure from the accepted manuscript' if p['status']=='accepted' else 'Figure from the paper'
+    credit=e(p.get('figure_credit', 'Figure from the accepted manuscript' if p['status']=='accepted' else 'Figure from the paper'))
     award=f'<p><span class="award-tag">★ {e(p["recognition"])}</span></p>' if p.get('recognition') else ''
     image=picture(p['figure'],f'Research figure for {p["title"]}')
     return f'''<div class="paper-box"><div class="paper-box-image"><div><div class="badge">{e(p['badge'])}</div><a href="{src}" target="_blank" rel="noopener" aria-label="Open a larger figure for {title}">{image}</a><div class="figure-credit">{credit}{cc}</div></div></div><div class="paper-box-text"><p>{title_html} {links(p)}</p>{award}<p>{authors_html(p['authors'])}</p><p class="publication-venue">{venue(p)}</p><ul>{points}</ul></div></div>'''
@@ -93,7 +96,7 @@ content='''<!doctype html>
 <article class="page"><div class="page__inner-wrap"><section class="page__content"><div id="about-me" class="anchor"></div>
 <p>I am a lecturer at the School of Information Engineering, Hangzhou Medical College. I received my Ph.D. in Information Science from the Japan Advanced Institute of Science and Technology (JAIST).</p>
 <p>My research interests include medical image analysis, vision–language learning and radiology report generation, and privacy-aware machine learning. I work on models that connect medical images with clinical language, capture changes across images, and support collaborative learning. <strong>Feel free to contact me if you are interested in these topics.</strong></p>
-<h1 id="news">🔥 News</h1><ul><li><strong>2026.11:</strong> Our paper on context-predictive representation learning for surgical report generation was accepted by <em>Medical Image Analysis</em>.</li><li><strong>2026.09:</strong> Our paper on lesion-aware radiology report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104302">Paper</a>]</li><li><strong>2026.07:</strong> Our paper on change radiology report generation was published online in <em>IEEE Transactions on Medical Imaging</em>. [<a href="https://doi.org/10.1109/tmi.2026.3712240">Paper</a>]</li></ul>
+<h1 id="news">🔥 News</h1><ul><li><strong>2026.12:</strong> The final version of our paper on context-predictive representation learning for surgical report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104416">Paper</a>]</li><li><strong>2026.09:</strong> Our paper on lesion-aware radiology report generation was published online in <em>Medical Image Analysis</em>. [<a href="https://doi.org/10.1016/j.media.2026.104302">Paper</a>]</li><li><strong>2026.07:</strong> Our paper on change radiology report generation was published online in <em>IEEE Transactions on Medical Imaging</em>. [<a href="https://doi.org/10.1109/tmi.2026.3712240">Paper</a>]</li></ul>
 <h1 id="publications">📝 Publications</h1><p>Selected publications are grouped by research direction. Click a figure to view it at a larger size. More work is listed below and on <a href="https://scholar.google.com/citations?user=XSfz6tUAAAAJ">Google Scholar</a>.</p><p class="author-key">† Equal contribution; * corresponding author.</p>
 ''' + '\n'.join(groups) + '''
 <h2 id="other-publications">📄 Other Publications</h2><ol class="other-publications">''' + ''.join(map(compact,other)) + '''</ol>

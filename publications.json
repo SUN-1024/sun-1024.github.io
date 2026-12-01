@@ -860,13 +860,18 @@
       }
     ],
     "venue": "Medical Image Analysis",
-    "date": "2026-11-22",
-    "doi": "",
+    "date": "2026-11-30",
+    "final_online_date": "2026-12-01",
+    "doi": "10.1016/j.media.2026.104416",
+    "volume": "116C",
+    "article_number": "104416",
+    "publication_year": "2027",
     "type": "journal",
-    "status": "accepted",
+    "status": "published",
     "topic": "vision",
-    "badge": "MedIA · Accepted 2026",
+    "badge": "MedIA 2027",
     "figure": "assets/papers/clamp.png",
+    "figure_credit": "Figure from the authors' manuscript",
     "summary": [
       "CLAMP learns interaction-aware surgical visual representations through context-predictive pre-training.",
       "Prototype-to-semantic retrieval and a memory-guided projector connect visual evidence with clinical terminology for report generation."
